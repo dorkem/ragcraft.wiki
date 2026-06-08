@@ -40,12 +40,18 @@ HyperCLOVA X 기반 RAG 챗봇의 전체 흐름입니다.
 
 ## 단계별 상세
 
-### [3] 문서 파싱
-| 문서 유형 | 사용 도구 |
-|-----------|----------|
-| 일반 PDF | PyMuPDF (`pymupdf`) |
-| 스캔 PDF / 이미지 | CLOVA OCR |
-| 표가 있는 문서 | CLOVA OCR (Document OCR) |
+### [2] 문서 저장 → [3] PDF 변환 ✅
+`rag/converter.py` — 모든 파일을 PDF로 통일한 뒤 파싱 단계로 전달.
+
+### [3] 문서 파싱 ✅
+`rag/parsers/` — ABC 패턴으로 파서 추상화. `PARSER_TYPE` 환경변수로 전환.
+
+| 문서 유형 | 파서 | 모듈 |
+|-----------|------|------|
+| 일반 PDF | PyMuPDF | `pymupdf_parser.py` |
+| 스캔 PDF / 이미지 | CLOVA OCR | `clova_parser.py` |
+
+파싱 결과는 `rag/writer.py`의 `ResultWriter`가 `result/parsing/yyyymmdd/` 에 저장.
 
 ### [4] 청킹
 - 기본: `langchain-text-splitters` (RecursiveCharacterTextSplitter)
